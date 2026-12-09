@@ -1,14 +1,15 @@
+require('dotenv').config();
 const express = require('express');
 const { connectDB, db } = require('./models');
 const routes = require('./routes/v1');
-require('dotenv').config();
 
 const app = express();
 app.use(express.json());
+
 app.get('/health', async (req, res) => {
   try {
     await db.sequelize.authenticate();
-    
+
     res.status(200).json({
       status: 'UP',
       message: 'Server and Database are running smoothly',
@@ -24,10 +25,27 @@ app.get('/health', async (req, res) => {
     });
   }
 });
+
 app.use('/api/v1', routes);
+
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: `Endpoint ${req.method} ${req.originalUrl} tidak ditemukan`,
+  });
+});
+
+app.use((err, req, res, next) => {
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ success: false, message: 'Format JSON tidak valid' });
+  }
+  console.error(err);
+  res.status(500).json({ success: false, message: 'Terjadi kesalahan pada server' });
+});
+
 connectDB();
 
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
