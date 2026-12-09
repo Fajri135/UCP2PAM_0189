@@ -50,6 +50,7 @@ class LoginViewModel(private val authRepository: AuthRepository) : ViewModel() {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
             authRepository.login(state.email, state.password)
                 .onSuccess {
+                    // Token tersimpan -> SessionViewModel mendeteksi -> NavHost pindah ke Home
                     _uiState.update { current -> current.copy(isLoading = false) }
                 }
                 .onFailure { error ->

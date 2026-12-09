@@ -6,6 +6,12 @@ import org.json.JSONObject
 import retrofit2.Response
 import java.io.IOException
 
+/**
+ * Menjalankan request Retrofit dan membungkus hasilnya dalam Result:
+ * - sukses (2xx)              -> Result.success(body)
+ * - ditolak server (4xx/5xx)  -> Result.failure dengan pesan dari backend
+ * - gagal jaringan            -> Result.failure dengan pesan yang mudah dipahami
+ */
 suspend fun <T> safeApiCall(call: suspend () -> Response<T>): Result<T> {
     return try {
         val response = call()
@@ -29,6 +35,7 @@ suspend fun <T> safeApiCall(call: suspend () -> Response<T>): Result<T> {
     }
 }
 
+/** Mengambil pesan error dari body JSON backend: "message" atau errors[0].msg */
 private fun parseErrorMessage(code: Int, errorBody: String?): String {
     val serverMessage = try {
         if (errorBody.isNullOrBlank()) {
@@ -42,7 +49,7 @@ private fun parseErrorMessage(code: Int, errorBody: String?): String {
             }
         }
     } catch (e: Exception) {
-        null
+        null // body bukan JSON, misalnya halaman HTML
     }
 
     if (!serverMessage.isNullOrBlank()) return serverMessage

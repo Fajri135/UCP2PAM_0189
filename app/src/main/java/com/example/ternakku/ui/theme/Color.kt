@@ -2,6 +2,7 @@ package com.example.ternakku.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
+// Palet hijau untuk tema peternakan
 val Green40 = Color(0xFF2E7D32)
 val Olive40 = Color(0xFF558B2F)
 val Amber40 = Color(0xFFEF6C00)

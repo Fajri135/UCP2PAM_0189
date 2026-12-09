@@ -7,6 +7,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.ternakku.TernakApplication
 
+/** Factory untuk membuat semua ViewModel beserta repository yang dibutuhkan */
 object AppViewModelProvider {
     val Factory = viewModelFactory {
         initializer {
@@ -18,8 +19,27 @@ object AppViewModelProvider {
         initializer {
             RegisterViewModel(ternakApplication().container.authRepository)
         }
+        initializer {
+            HomeViewModel(
+                ternakApplication().container.hewanRepository,
+                ternakApplication().container.authRepository
+            )
+        }
+        initializer {
+            DetailViewModel(
+                createSavedStateHandle(),
+                ternakApplication().container.hewanRepository
+            )
+        }
+        initializer {
+            FormViewModel(
+                createSavedStateHandle(),
+                ternakApplication().container.hewanRepository
+            )
+        }
     }
 }
 
+/** Mengambil TernakApplication dari CreationExtras */
 fun CreationExtras.ternakApplication(): TernakApplication =
     (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as TernakApplication)

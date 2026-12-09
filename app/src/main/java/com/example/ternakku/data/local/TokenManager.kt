@@ -15,6 +15,10 @@ import java.io.IOException
 
 private val Context.sessionDataStore: DataStore<Preferences> by preferencesDataStore(name = "session")
 
+/**
+ * Menyimpan token JWT dan username di DataStore, sehingga user tetap login
+ * walaupun aplikasi ditutup (sampai token kedaluwarsa, yaitu 1 hari).
+ */
 class TokenManager(private val context: Context) {
 
     private companion object {

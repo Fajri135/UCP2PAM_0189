@@ -9,9 +9,11 @@ import java.util.TimeZone
 private val localeIndonesia: Locale = Locale.forLanguageTag("id-ID")
 private const val FORMAT_API = "yyyy-MM-dd"
 
+/** 25000000 -> "Rp 25.000.000" */
 fun formatRupiah(value: Int): String =
     "Rp " + NumberFormat.getNumberInstance(localeIndonesia).format(value)
 
+/** "2024-05-10" -> "10 Mei 2024" */
 fun formatTanggal(tanggal: String?): String {
     if (tanggal.isNullOrBlank()) return "-"
     return try {
@@ -22,6 +24,7 @@ fun formatTanggal(tanggal: String?): String {
     }
 }
 
+/** "2026-12-09T02:52:13.000Z" (UTC dari server) -> "9 Des 2026, 09:52" (waktu HP) */
 fun formatWaktu(isoDateTime: String?): String {
     if (isoDateTime.isNullOrBlank()) return "-"
     return try {
@@ -35,11 +38,13 @@ fun formatWaktu(isoDateTime: String?): String {
     }
 }
 
+/** Millis dari DatePicker (UTC) -> "yyyy-MM-dd" untuk dikirim ke API */
 fun millisToTanggal(millis: Long): String =
     SimpleDateFormat(FORMAT_API, Locale.US).apply {
         timeZone = TimeZone.getTimeZone("UTC")
     }.format(Date(millis))
 
+/** "yyyy-MM-dd" -> millis (UTC) sebagai nilai awal DatePicker */
 fun tanggalToMillis(tanggal: String): Long? {
     if (tanggal.isBlank()) return null
     return try {

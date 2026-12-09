@@ -5,8 +5,13 @@ import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.Response
 
-
-class `AuthInterceptor.kt`(private val tokenManager: TokenManager) : Interceptor {
+/**
+ * Lapisan authorization di sisi aplikasi:
+ * 1. Menyisipkan header "Authorization: Bearer <token>" ke setiap request hewan.
+ * 2. Jika server membalas 401/403 (token tidak ada/kedaluwarsa), sesi dihapus
+ *    sehingga aplikasi otomatis kembali ke halaman Login.
+ */
+class AuthInterceptor(private val tokenManager: TokenManager) : Interceptor {
 
     override fun intercept(chain: Interceptor.Chain): Response {
         val original = chain.request()

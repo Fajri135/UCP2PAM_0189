@@ -1,14 +1,9 @@
 package com.example.ternakku.ui.navigation
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
@@ -18,6 +13,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.ternakku.ui.components.LoadingView
+import com.example.ternakku.ui.screen.DetailScreen
+import com.example.ternakku.ui.screen.FormScreen
+import com.example.ternakku.ui.screen.HomeScreen
+import com.example.ternakku.ui.screen.LoginScreen
+import com.example.ternakku.ui.screen.RegisterScreen
 import com.example.ternakku.ui.viewmodel.AppViewModelProvider
 import com.example.ternakku.ui.viewmodel.SessionViewModel
 
@@ -29,9 +29,10 @@ fun TernakNavHost(
     val isLoggedIn by sessionViewModel.isLoggedIn.collectAsStateWithLifecycle()
 
     when (val loggedIn = isLoggedIn) {
-        null -> LoadingView()
+        null -> LoadingView() // masih membaca token dari DataStore
 
         else -> {
+            // Halaman awal ditentukan sekali: ada token -> Home, tidak ada -> Login
             val startDestination = remember { if (loggedIn) Routes.HOME else Routes.LOGIN }
 
             NavHost(navController = navController, startDestination = startDestination) {
@@ -44,12 +45,21 @@ fun TernakNavHost(
                         onRegisterSuccess = { navController.popBackStack() }
                     )
                 }
-                composable(Routes.HOME) { PlaceholderScreen("Home") }
+                composable(Routes.HOME) {
+                    HomeScreen(
+                        onAddClick = { navController.navigate(Routes.form()) },
+                        onItemClick = { id -> navController.navigate(Routes.detail(id)) }
+                    )
+                }
                 composable(
                     route = Routes.DETAIL,
                     arguments = listOf(navArgument(Routes.ARG_ID) { type = NavType.IntType })
                 ) {
-                    PlaceholderScreen("Detail")
+                    DetailScreen(
+                        onBack = { navController.popBackStack() },
+                        onEdit = { id -> navController.navigate(Routes.form(id)) },
+                        onDeleted = { navController.popBackStack() }
+                    )
                 }
                 composable(
                     route = Routes.FORM,
@@ -58,10 +68,14 @@ fun TernakNavHost(
                         defaultValue = -1
                     })
                 ) {
-                    PlaceholderScreen("Form")
+                    FormScreen(
+                        onBack = { navController.popBackStack() },
+                        onSaved = { navController.popBackStack() }
+                    )
                 }
             }
 
+            // Sesi menentukan halaman: login berhasil -> Home, token dihapus (logout/kedaluwarsa) -> Login
             LaunchedEffect(loggedIn) {
                 val currentRoute = navController.currentDestination?.route
                 val onAuthScreen = currentRoute == Routes.LOGIN || currentRoute == Routes.REGISTER
@@ -76,12 +90,5 @@ fun TernakNavHost(
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun PlaceholderScreen(nama: String) {
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text("Halaman $nama (belum dibuat)")
     }
 }

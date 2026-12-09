@@ -24,6 +24,7 @@ private val DarkColorScheme = darkColorScheme(
     tertiary = Amber80
 )
 
+/** Warna tetap hijau di semua HP (dynamic color dari wallpaper dimatikan) */
 @Composable
 fun TernakKUTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

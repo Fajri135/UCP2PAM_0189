@@ -4,8 +4,9 @@ import com.example.ternakku.data.model.Hewan
 import com.example.ternakku.data.model.HewanRequest
 import com.example.ternakku.data.remote.ApiService
 
-class `HewanRepository.kt`(private val apiService: ApiService) {
+class HewanRepository(private val apiService: ApiService) {
 
+    /** Read + Search: search kosong = ambil semua data */
     suspend fun getAllHewan(search: String?): Result<List<Hewan>> =
         safeApiCall { apiService.getAllHewan(search?.trim()?.ifBlank { null }) }
             .map { response -> response.data.orEmpty() }

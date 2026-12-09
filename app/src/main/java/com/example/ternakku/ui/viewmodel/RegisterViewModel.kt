@@ -45,6 +45,7 @@ class RegisterViewModel(private val authRepository: AuthRepository) : ViewModel(
         _uiState.update { it.copy(confirmPassword = value, confirmPasswordError = null) }
     }
 
+    /** Aturan validasi sama dengan backend, supaya error tertangkap sebelum request dikirim */
     private fun validate(): Boolean {
         val state = _uiState.value
         val usernameError = when {

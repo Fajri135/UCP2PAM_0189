@@ -96,6 +96,7 @@ fun ConfirmDialog(
     )
 }
 
+/** Label berwarna: hijau untuk tersedia, merah untuk terjual */
 @Composable
 fun StatusBadge(status: String?) {
     val tersedia = status != StatusHewan.TERJUAL
@@ -113,6 +114,7 @@ fun StatusBadge(status: String?) {
     }
 }
 
+/** Spinner kecil di dalam tombol saat proses berjalan */
 @Composable
 fun ButtonLoadingIndicator() {
     CircularProgressIndicator(

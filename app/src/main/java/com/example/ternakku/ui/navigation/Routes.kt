@@ -1,6 +1,6 @@
 package com.example.ternakku.ui.navigation
 
-object `Routes.kt` {
+object Routes {
     const val ARG_ID = "id"
 
     const val LOGIN = "login"
@@ -11,5 +11,6 @@ object `Routes.kt` {
 
     fun detail(id: Int) = "detail/$id"
 
+    /** id null = mode tambah, id terisi = mode edit */
     fun form(id: Int? = null) = if (id == null) "form" else "form?id=$id"
 }

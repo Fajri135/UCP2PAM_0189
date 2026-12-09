@@ -7,14 +7,16 @@ import com.example.ternakku.data.remote.ApiService
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class `AuthRepository.kt`(
+class AuthRepository(
     private val apiService: ApiService,
     private val tokenManager: TokenManager
 ) {
+    /** true jika ada token tersimpan di DataStore */
     val isLoggedIn: Flow<Boolean> = tokenManager.tokenFlow.map { token -> !token.isNullOrBlank() }
 
     val username: Flow<String?> = tokenManager.usernameFlow
 
+    /** Authentication: kirim email + password, simpan token JWT jika berhasil */
     suspend fun login(email: String, password: String): Result<String> {
         val result = safeApiCall { apiService.login(LoginRequest(email.trim(), password)) }
         val body = result.getOrElse { error -> return Result.failure(error) }
@@ -31,6 +33,7 @@ class `AuthRepository.kt`(
         safeApiCall { apiService.register(RegisterRequest(username.trim(), email.trim(), password)) }
             .map { response -> response.message ?: "Registrasi berhasil" }
 
+    /** Backend tidak punya endpoint logout, jadi cukup hapus token di perangkat */
     suspend fun logout() {
         tokenManager.clearSession()
     }
