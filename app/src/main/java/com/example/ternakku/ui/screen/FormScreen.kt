@@ -233,7 +233,6 @@ private fun TanggalLahirPickerDialog(
     val datePickerState = rememberDatePickerState(
         initialSelectedDateMillis = tanggalToMillis(initialTanggal),
         selectableDates = object : SelectableDates {
-            // tanggal lahir tidak boleh di masa depan
             override fun isSelectableDate(utcTimeMillis: Long): Boolean =
                 utcTimeMillis <= System.currentTimeMillis()
         }

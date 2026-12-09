@@ -38,7 +38,6 @@ class HomeViewModel(
     private var loadJob: Job? = null
     private var searchJob: Job? = null
 
-    /** Read: ambil data dari API sesuai kata kunci yang sedang aktif */
     fun loadHewan() {
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
@@ -53,7 +52,6 @@ class HomeViewModel(
         }
     }
 
-    /** Search ke server dengan jeda 400 ms (debounce) supaya tidak request di setiap huruf */
     fun onSearchQueryChange(query: String) {
         _uiState.update { it.copy(searchQuery = query) }
         searchJob?.cancel()

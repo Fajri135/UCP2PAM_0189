@@ -69,8 +69,6 @@ fun HomeScreen(
     val username by viewModel.username.collectAsStateWithLifecycle()
     var showLogoutDialog by remember { mutableStateOf(false) }
 
-    // Dipanggil setiap kali halaman ini tampil lagi (misalnya setelah tambah/edit/hapus),
-    // sehingga daftar selalu sinkron dengan database
     LaunchedEffect(Unit) { viewModel.loadHewan() }
 
     Scaffold(

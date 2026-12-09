@@ -31,7 +31,6 @@ data class FormUiState(
     val successMessage: String? = null
 )
 
-/** Satu ViewModel untuk dua mode: Tambah (id = -1) dan Edit (id terisi) */
 class FormViewModel(
     savedStateHandle: SavedStateHandle,
     private val hewanRepository: HewanRepository
@@ -47,7 +46,6 @@ class FormViewModel(
         if (isEdit) loadHewan()
     }
 
-    /** Mode edit: isi form dengan data terbaru dari server */
     fun loadHewan() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, loadError = null) }
@@ -111,7 +109,6 @@ class FormViewModel(
         return namaError == null && jenisError == null && hargaError == null
     }
 
-    /** Create (mode tambah) atau Update (mode edit) */
     fun save() {
         if (!validate()) return
         val state = _uiState.value

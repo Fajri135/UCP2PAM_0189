@@ -67,7 +67,6 @@ fun DetailScreen(
     val context = LocalContext.current
     var showDeleteDialog by remember { mutableStateOf(false) }
 
-    // Muat ulang setiap kali halaman tampil, termasuk setelah kembali dari Edit
     LaunchedEffect(Unit) { viewModel.loadHewan() }
 
     LaunchedEffect(uiState.isDeleted) {

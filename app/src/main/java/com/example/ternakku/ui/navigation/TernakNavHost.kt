@@ -29,10 +29,9 @@ fun TernakNavHost(
     val isLoggedIn by sessionViewModel.isLoggedIn.collectAsStateWithLifecycle()
 
     when (val loggedIn = isLoggedIn) {
-        null -> LoadingView() // masih membaca token dari DataStore
+        null -> LoadingView()
 
         else -> {
-            // Halaman awal ditentukan sekali: ada token -> Home, tidak ada -> Login
             val startDestination = remember { if (loggedIn) Routes.HOME else Routes.LOGIN }
 
             NavHost(navController = navController, startDestination = startDestination) {
@@ -75,7 +74,6 @@ fun TernakNavHost(
                 }
             }
 
-            // Sesi menentukan halaman: login berhasil -> Home, token dihapus (logout/kedaluwarsa) -> Login
             LaunchedEffect(loggedIn) {
                 val currentRoute = navController.currentDestination?.route
                 val onAuthScreen = currentRoute == Routes.LOGIN || currentRoute == Routes.REGISTER

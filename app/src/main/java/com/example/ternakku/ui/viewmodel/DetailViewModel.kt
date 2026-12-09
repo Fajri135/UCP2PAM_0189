@@ -26,13 +26,11 @@ class DetailViewModel(
     private val hewanRepository: HewanRepository
 ) : ViewModel() {
 
-    /** id dikirim lewat route "detail/{id}" */
     private val hewanId: Int = checkNotNull(savedStateHandle.get<Int>(Routes.ARG_ID))
 
     private val _uiState = MutableStateFlow(DetailUiState())
     val uiState: StateFlow<DetailUiState> = _uiState.asStateFlow()
 
-    /** Selalu ambil data terbaru dari server (bukan data lama dari halaman sebelumnya) */
     fun loadHewan() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
@@ -46,7 +44,6 @@ class DetailViewModel(
         }
     }
 
-    /** Delete */
     fun deleteHewan() {
         viewModelScope.launch {
             _uiState.update { it.copy(isDeleting = true, deleteError = null) }
