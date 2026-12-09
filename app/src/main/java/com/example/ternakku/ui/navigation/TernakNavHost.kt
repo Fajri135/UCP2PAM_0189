@@ -35,7 +35,9 @@ fun TernakNavHost(
             val startDestination = remember { if (loggedIn) Routes.HOME else Routes.LOGIN }
 
             NavHost(navController = navController, startDestination = startDestination) {
-                composable(Routes.LOGIN) { PlaceholderScreen("Login") }
+                composable(Routes.LOGIN) {
+                    LoginScreen(onRegisterClick = { navController.navigate(Routes.REGISTER) })
+                }
                 composable(Routes.REGISTER) { PlaceholderScreen("Register") }
                 composable(Routes.HOME) { PlaceholderScreen("Home") }
                 composable(

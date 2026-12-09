@@ -12,7 +12,9 @@ object AppViewModelProvider {
         initializer {
             SessionViewModel(ternakApplication().container.authRepository)
         }
-        // initializer ViewModel lain ditambahkan di commit berikutnya
+        initializer {
+            LoginViewModel(ternakApplication().container.authRepository)
+        }
     }
 }
 
