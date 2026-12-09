@@ -38,7 +38,12 @@ fun TernakNavHost(
                 composable(Routes.LOGIN) {
                     LoginScreen(onRegisterClick = { navController.navigate(Routes.REGISTER) })
                 }
-                composable(Routes.REGISTER) { PlaceholderScreen("Register") }
+                composable(Routes.REGISTER) {
+                    RegisterScreen(
+                        onBack = { navController.popBackStack() },
+                        onRegisterSuccess = { navController.popBackStack() }
+                    )
+                }
                 composable(Routes.HOME) { PlaceholderScreen("Home") }
                 composable(
                     route = Routes.DETAIL,

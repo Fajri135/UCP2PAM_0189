@@ -15,6 +15,9 @@ object AppViewModelProvider {
         initializer {
             LoginViewModel(ternakApplication().container.authRepository)
         }
+        initializer {
+            RegisterViewModel(ternakApplication().container.authRepository)
+        }
     }
 }
 
